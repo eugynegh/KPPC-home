@@ -36,7 +36,23 @@
   .hero{background:var(--ink);color:#fff;text-align:center;padding:88px 24px 96px;position:relative;overflow:hidden}
   .hero::before,.hero::after{content:"";position:absolute;left:50%;transform:translateX(-50%);width:min(760px,86%);height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
   .hero::before{top:36px}.hero::after{bottom:36px}
-  .hero img{width:min(380px,78%);height:auto;display:block;margin:0 auto 28px}
+  /* animated logo: cross draws down, name is brushed left-to-right, underline sweeps */
+  .logo-anim{position:relative;width:min(380px,78%);aspect-ratio:890/459;margin:0 auto 28px}
+  .logo-anim .part{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .logo-anim .cross{clip-path:inset(0 0 51% 0);
+    animation:crossIn .7s cubic-bezier(.3,.1,.3,1) .15s both, glow 3.2s ease-in-out 2.6s infinite alternate}
+  .logo-anim .text{clip-path:inset(49% 0 12% 0);animation:textIn 1.4s cubic-bezier(.45,.05,.35,1) .75s both}
+  .logo-anim .line{clip-path:inset(88% 0 0 0);animation:lineIn .6s ease-out 2.05s both}
+  @keyframes crossIn{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 51% 0)}}
+  @keyframes textIn{from{clip-path:inset(49% 100% 12% 0)}to{clip-path:inset(49% 0 12% 0)}}
+  @keyframes lineIn{from{clip-path:inset(88% 100% 0 0)}to{clip-path:inset(88% 0 0 0)}}
+  @keyframes glow{from{filter:drop-shadow(0 0 0 rgba(212,175,110,0))}to{filter:drop-shadow(0 0 12px rgba(212,175,110,.6))}}
+  .hero .en,.hero .verse,.hero .cta{animation:fadeUp .8s ease-out both}
+  .hero .en{animation-delay:2.2s}.hero .verse{animation-delay:2.45s}.hero .cta{animation-delay:2.7s}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){
+    .logo-anim .part,.hero .en,.hero .verse,.hero .cta{animation:none}
+  }
   .hero .en{font-family:Georgia,serif;font-size:20px;letter-spacing:.06em;color:#e9e4d8;margin:0 0 36px}
   .verse{font-family:var(--serif);font-size:clamp(20px,3vw,28px);line-height:1.6;margin:0 auto;max-width:640px}
   .verse-ref{display:block;margin-top:12px;font-family:var(--sans);font-size:14px;letter-spacing:.3em;color:var(--gold)}
@@ -120,7 +136,11 @@
 
 <main id="top">
   <section class="hero" aria-label="환영">
-    <img src="logo-light.png" alt="한인제일장로교회 로고">
+    <div class="logo-anim" role="img" aria-label="한인제일장로교회 로고">
+      <img class="part cross" src="logo-light.png" alt="" aria-hidden="true">
+      <img class="part text" src="logo-light.png" alt="" aria-hidden="true">
+      <img class="part line" src="logo-light.png" alt="" aria-hidden="true">
+    </div>
     <p class="en">Korean First Presbyterian Church</p>
     <p class="verse">사랑 안에서 참된 것을 하여<br>그리스도께 이르도록 자라가라<span class="verse-ref">에베소서 4:15</span></p>
     <div class="cta">
