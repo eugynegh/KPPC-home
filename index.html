@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -78,6 +80,10 @@
   .time-card .where{color:var(--muted);font-size:14px}
   .tag{display:inline-block;margin-top:12px;font-size:12px;padding:3px 10px;border-radius:999px;background:var(--gold-soft);color:#7a5f30}
 
+  .post-card{display:block;text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
+  .post-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+  .post-card h3{margin-top:10px}
+  .more{margin:28px 0 0;text-align:right}.more a{color:var(--gold);text-decoration:none;font-weight:500}
   /* news */
   .news{display:grid;grid-template-columns:1fr 1fr;gap:24px}
   .news article{background:#fff;border:1px solid var(--line);border-radius:14px;padding:32px}
@@ -126,6 +132,7 @@
       <button class="menu-btn" aria-label="메뉴 열기" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
       <ul id="menu" onclick="this.classList.remove('open')">
         <li><a href="#worship">예배 안내</a></li>
+        <li><a href="#blog">블로그</a></li>
         <li><a href="#news">교회 소식</a></li>
         <li><a href="#about">교회 소개</a></li>
         <li><a href="#visit">오시는 길</a></li>
@@ -183,7 +190,25 @@
     </div>
   </section>
 
-  <section id="news" class="alt">
+  <section id="blog" class="alt">
+    <div class="wrap">
+      <p class="eyebrow">Blog</p>
+      <h2>블로그</h2>
+      <div class="times">
+        {% for post in site.posts limit:8 %}
+        <a class="time-card post-card" href="{{ post.url | relative_url }}">
+          <div class="en">{{ post.date | date: "%Y. %-m. %-d" }}</div>
+          <h3>{{ post.title }}</h3>
+          <div class="where">{{ post.excerpt | strip_html | strip | truncate: 60 }}</div>
+          <span class="tag">읽기 →</span>
+        </a>
+        {% endfor %}
+      </div>
+      <p class="more"><a href="{{ '/blog/' | relative_url }}">전체 글 보기 →</a></p>
+    </div>
+  </section>
+
+  <section id="news">
     <div class="wrap">
       <p class="eyebrow">News</p>
       <h2>교회 소식</h2>
@@ -202,7 +227,7 @@
     </div>
   </section>
 
-  <section id="about">
+  <section id="about" class="alt">
     <div class="wrap about">
       <div>
         <p class="eyebrow">About</p>
@@ -217,7 +242,7 @@
     </div>
   </section>
 
-  <section id="visit" class="alt">
+  <section id="visit">
     <div class="wrap">
       <p class="eyebrow">Visit</p>
       <h2>오시는 길</h2>

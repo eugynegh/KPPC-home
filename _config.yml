@@ -1,0 +1,16 @@
+title: 한인제일장로교회
+description: Korean First Presbyterian Church
+url: "https://eugynegh.github.io"
+baseurl: "/KPPC-home"
+timezone: America/Detroit
+lang: ko
+permalink: /blog/:year/:month/:day/:title/
+excerpt_separator: "\n\n"
+exclude:
+  - README.md
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
