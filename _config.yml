@@ -3,6 +3,7 @@ description: Korean First Presbyterian Church
 url: "https://eugynegh.github.io"
 baseurl: "/KPPC-home"
 timezone: America/Detroit
+future: true
 lang: ko
 permalink: /blog/:year/:month/:day/:title/
 excerpt_separator: "\n\n"
