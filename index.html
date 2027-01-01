@@ -32,6 +32,13 @@
   nav ul{list-style:none;display:flex;gap:28px;margin:0;padding:0}
   nav a{text-decoration:none;font-size:15px;color:var(--ink-2)}
   nav a:hover{color:var(--gold)}
+  /* submenu */
+  .has-sub{position:relative}
+  .sub-btn{background:none;border:0;padding:0;font:inherit;font-size:15px;color:var(--ink-2);cursor:pointer}
+  .sub-btn:hover{color:var(--gold)}
+  nav .sub{display:none;position:absolute;top:100%;right:0;min-width:170px;padding:8px 0;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(29,36,51,.12)}
+  .has-sub:hover .sub,.has-sub.open .sub{display:block}
+  nav .sub a{display:block;padding:10px 18px;white-space:nowrap}
   .menu-btn{display:none;background:none;border:0;font-size:24px;cursor:pointer;color:var(--ink)}
 
   /* hero */
@@ -124,6 +131,11 @@
     nav ul{display:none;position:absolute;top:64px;left:0;right:0;background:#fff;flex-direction:column;gap:0;border-bottom:1px solid var(--line)}
     nav ul.open{display:flex}
     nav li a{display:block;padding:14px 24px}
+    .sub-btn{display:block;width:100%;padding:14px 24px;text-align:left}
+    nav .sub{position:static;border:0;border-radius:0;box-shadow:none;padding:0;background:var(--bg-2)}
+    nav .sub a{padding:14px 24px 14px 40px}
+    .has-sub:hover .sub{display:none}
+    .has-sub.open .sub{display:block}
     .menu-btn{display:block}
     section{padding:64px 0}
   }
@@ -143,6 +155,12 @@
         <li><a href="#news">교회 소식</a></li>
         <li><a href="#about">교회 소개</a></li>
         <li><a href="#visit">오시는 길</a></li>
+        <li class="has-sub">
+          <button type="button" class="sub-btn" aria-expanded="false" aria-controls="sub-helper" onclick="event.stopPropagation();this.setAttribute('aria-expanded',this.parentNode.classList.toggle('open'))">도우미 <span aria-hidden="true">▾</span></button>
+          <ul class="sub" id="sub-helper">
+            <li><a href="{{ '/helper/bible-reading/' | relative_url }}">1년 성경 읽기표</a></li>
+          </ul>
+        </li>
       </ul>
     </nav>
   </div>
